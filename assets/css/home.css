@@ -2,7 +2,7 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--teal); min-height: 600px; display: flex; align-items: center;
+  background: var(--teal); min-height: 540px; display: flex; align-items: center;
   font-family: var(--font-head);
 }
 .hero-inner { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 10px 0; }
@@ -20,7 +20,18 @@
   .hero-title.reveal { animation-delay: 0.1s; }
   .hero-text.reveal { animation-delay: 0.2s; }
 }
-@keyframes hero-in { from { opacity: 0.01; transform: translateY(24px); } }
+@keyframes hero-in { from { opacity: 0.01; transform: translateY(12px); } }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none;
+  border: 2px solid #fff; border-radius: 3px; transition: background-color 0.25s ease, color 0.25s ease;
+}
+.hero-btn-solid { background: #fff; color: var(--teal-dark); }
+.hero-btn-solid:hover { background: transparent; color: #fff; }
+.hero-btn-line { background: transparent; color: #fff; }
+.hero-btn-line:hover { background: #fff; color: var(--teal-dark); }
+.hero-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---------- Mission & Values ---------- */
 .mv { background: var(--light); padding-bottom: 30px; font-family: var(--font-head); }
@@ -28,7 +39,7 @@
 .mv-card {
   background: #fff; margin: 50px 10px 5px; padding: 16px 16px 48px; border-radius: 5px;
   box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.5); text-align: center;
-  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s, box-shadow 0.3s ease;
+  transition: opacity 0.45s ease 0.1s, transform 0.45s ease 0.1s, box-shadow 0.3s ease;
 }
 .mv-card.is-visible:hover { box-shadow: 1px 1px 10px 2px rgba(0, 0, 0, 0.5); transform: translateY(-3px); transition-delay: 0s; }
 .mv-icon {
@@ -120,6 +131,21 @@
 .proj-item img { transition: transform 0.6s ease; }
 @media (hover: hover) { .proj-item:hover img { transform: scale(1.03); } }
 
+/* Mouse + wide screens: the project name always shows on a bottom bar; hover or keyboard focus
+   darkens the tile and opens the description and "Read more" cue above the name. */
+@media (hover: hover) and (min-width: 768px) {
+  .proj-cap {
+    opacity: 1; align-items: flex-end; padding: 15px 15px 14px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 22%, rgba(0, 0, 0, 0) 42%);
+  }
+  .proj-cap::before { opacity: 0; transition: opacity 0.4s ease; }
+  .proj-item:hover .proj-cap::before, .proj-item:focus-within .proj-cap::before { opacity: 0.7; }
+  .proj-cap-in { transform: none; }
+  .proj-name { margin: 0; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+  .proj-desc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.45s ease, opacity 0.35s ease; }
+  .proj-item:hover .proj-desc, .proj-item:focus-within .proj-desc { max-height: 360px; opacity: 1; margin-top: 10px; }
+}
+
 /* ---------- Touch + small screens: always-visible compact caption bar ---------- */
 @media (hover: none), (max-width: 767px) {
   .proj-cap {
@@ -143,7 +169,7 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
-  .hero { min-height: 500px; }
+  .hero { min-height: 480px; }
   .hero-title { font-size: 42px; line-height: 1.1; }
   .about-container { padding: 30px 40px; }
   .about-title { font-size: 42px; }
@@ -168,6 +194,8 @@
   .hero-rule { margin: 12px 0 13px; }
   .hero-title { font-size: 28px; line-height: 1.15; margin-bottom: 16px; }
   .hero-text { font-size: 16px; line-height: 1.6; }
+  .hero-actions { margin-top: 20px; gap: 10px; }
+  .hero-btn { flex: 1 1 200px; padding: 0 18px; }
 
   .mv { padding-bottom: 0; }
   .mv-grid { grid-template-columns: 1fr; }

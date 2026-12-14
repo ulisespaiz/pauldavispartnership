@@ -9,15 +9,15 @@
 .project-text { color: var(--white); font-family: Roboto, var(--font-sys); }
 
 .project-title {
-  font-family: var(--font-head); font-size: 22px; font-weight: 600; line-height: 22px;
+  font-family: var(--font-head); font-size: 32px; font-weight: 600; line-height: 1.2;
   color: var(--white); margin-bottom: 20px;
 }
 .project-sub {
   font-family: var(--font-head); font-size: 14px; font-weight: 500; line-height: 20px;
   color: var(--white); margin: 0 0 20px;
 }
-.project-title.reveal { transition-delay: 0.3s; }
-.project-sub.reveal { transition-delay: 0.5s; }
+.project-title.reveal { transition-delay: 0.1s; }
+.project-sub.reveal { transition-delay: 0.2s; }
 
 .project-body { font-size: 16px; line-height: 24px; }
 .project-body p { margin: 0 0 14.4px; }
@@ -58,7 +58,7 @@
 .project-media .carousel-dots button[aria-current="true"]::after { background: #fff; transform: scale(1.5); }
 
 @media (max-width: 1024px) {
-  .project-title { font-size: 20px; line-height: 1.25; }
+  .project-title { font-size: 28px; line-height: 1.2; }
   .project-inner { padding: 0 6px; }
   /* Comfortable touch targets for the carousel controls */
   .project-media .carousel-arrow {
@@ -87,7 +87,7 @@
   .project-inner { grid-template-columns: 1fr; padding: 0 16px; }
   .project-text { display: contents; }
   .project-text > * { order: 3; margin-left: 0; margin-right: 0; }
-  .project-title { order: 0; font-size: 22px; margin: 6px 0 10px; }
+  .project-title { order: 0; font-size: 26px; line-height: 1.2; margin: 6px 0 10px; }
   .project-sub { order: 1; font-size: 15px; line-height: 1.4; margin: 0 0 12px; }
   .project-media { order: 2; margin: 4px 0 8px; }
   .project-body { line-height: 1.65; }
@@ -131,7 +131,7 @@
 
 /* Breadcrumb */
 .breadcrumb ol { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 13px; letter-spacing: 0.3px; }
-.breadcrumb li { display: flex; align-items: center; color: rgba(255, 255, 255, 0.85); }
+.breadcrumb li { display: flex; align-items: center; color: rgba(255, 255, 255, 0.95); }
 .breadcrumb li + li::before { content: "›"; margin: 0 8px; opacity: 0.6; }
 .breadcrumb a { color: var(--white); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
